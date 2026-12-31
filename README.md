@@ -20,7 +20,7 @@ Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` 
 - `figuren.js`: Ingo und Susi, Kleidung (`KLEID`) und Gegenstände (`DINGE`)
 - `zeichnung.js`: Zeichnung der Köpfe und Körper
 - `kulissen.js`: Zeichenwerkzeuge für Schauplätze
-- `sprache.js`: englische Fassung, der deutsche Satz ist der Schlüssel
+- `sprache.js` und `sprache-steintor.js`: englische Fassung (Oberfläche und Welt 1), der deutsche Satz ist der Schlüssel
 - `engine.js`: Bedienung, Kamera, Speichern, Ton, Vollbild
 
 Susi ist ein Mann, „Susi“ ist sein Spitzname. In Texten immer „er“.
@@ -31,7 +31,7 @@ Susi ist ein Mann, „Susi“ ist sein Spitzname. In Texten immer „er“.
 2. Den Raum unter `raeume` anlegen, seine Zeichnung in `steintorbild.js` unter `KULISSE` und `DEKO`.
 3. Unter `TIPPS[n]` Ziel und Lösung für Kapitel `n` eintragen.
 4. Mit `ch(2)` ins nächste Kapitel wechseln, nach dem letzten `Spiel.abspann()` aufrufen.
-5. Englische Sätze in `sprache.js` ergänzen. Der Test meldet fehlende.
+5. Englische Sätze in `sprache-steintor.js` ergänzen. Der Test meldet fehlende.
 
 Eine neue Welt ist eine weitere Datei mit `WELT({...})`, in `index.html` hinter der letzten Welt eingebunden.
 

@@ -506,7 +506,7 @@ gleis:{musik:1,walk:[60,900,346,390],
   sfx('zug');return go('bahn',360,356,1)}
 },
 bahn:{musik:2,walk:[80,880,344,386],hs:[{id:'innen',n:'Haltestangen',r:[0,56,960,60],d:'look',look:'Festhalten.'}],
- async enter(){const f=F(),n=f.leg||0,an=t=>{f.anz=tr(t);redraw()};an(['Nächster Halt: Rübenacker','Nächster Halt: Steintor','Nächster Halt: Kreuzstraße','Nächster Halt: Campingplatz','Nächster Halt: STEINTOR'][n]);await wait(700);sfx('prost');
+ async enter(){const f=F(),n=f.leg||0,an=t=>{f.anz=t;redraw()};an(['Nächster Halt: Rübenacker','Nächster Halt: Steintor','Nächster Halt: Kreuzstraße','Nächster Halt: Campingplatz','Nächster Halt: STEINTOR'][n]);await wait(700);sfx('prost');
   if(n==0)await D(`susi: Prost, Ingo. Auf die kurze, direkte, unkomplizierte Fahrt.
     ingo: Prost!
     ingo: Du, Susi? Werden die Häuser weniger?
