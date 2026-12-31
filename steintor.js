@@ -252,7 +252,7 @@ auto:{musik:2,walk:[600,600,372,372],
     tobi: Das bleibt jetzt.`);return ch(3)}
 },
 /* ================= 3. IN DER KAMMER ================= */
-kammer:{musik:4,schwips:1,walk:[60,920,350,392],
+kammer:{musik:S=>S.f.musik?10:4,schwips:1,walk:[60,920,350,392],
  cast:S=>[{id:'gumo',x:430,y:322,dir:1},{id:'tobi',x:310,y:362,dir:1},{id:'ingo',x:S.f.traegt?200:780,y:358,dir:-1}],
  async enter(){const f=F();if(f.i1)return;f.i1=1;await card(3);await D(`gumo: Ah, die drei Musketiere. Der Dicke, der Lange und der Schlaue.
    ingo: Wer ist der Dicke?
@@ -286,7 +286,7 @@ kammer:{musik:4,schwips:1,walk:[60,920,350,392],
     ich: Ein Euro, bitte.
     tobi: Der war für den Parkschein.`)},
  async juke(){const f=F();if(f.musik)return D(`ich: Sie läuft. Man soll eine Jukebox nie unterbrechen, wenn sie glücklich ist.`);if(!f.klemmt)return D(`ich: Sie will einen Euro. Ich habe nur ein Handy und gute Laune.`);
-  await D(`ich: Ein Klaps, sagt Gumo. Ich bin Rugbyspieler. Bei uns heißt das TACKLE.`);sfx('stempel');Spiel.wackel('susi');await wait(500);f.musik=1;redraw();Spiel.musik(7);await D(`gumo: Ein KLAPS, habe ich gesagt!
+  await D(`ich: Ein Klaps, sagt Gumo. Ich bin Rugbyspieler. Bei uns heißt das TACKLE.`);sfx('stempel');Spiel.wackel('susi');await wait(500);f.musik=1;redraw();Spiel.musik(10);await D(`gumo: Ein KLAPS, habe ich gesagt!
     ich: Sie spielt doch!
     ingo: "MUSKELN AUS BETON"! Das ist mein LIED!`)},
  async ingo(){const f=F();

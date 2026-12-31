@@ -89,7 +89,7 @@ async function card(n,text){const k=$('#karte');k.replaceChildren();const h=docu
 async function script(fn){if(busy)return;const r=++run;busy=true;moveTok++;ui();
  try{await fn()}catch(e){console.error(e)}
  if(r!==run)return;busy=false;fast=false;focus=null;talkEl.hidden=true;const a=me();if(a)S.pos={x:a.x,y:a.y,dir:a.dir};recast();redraw();save();ui()}
-async function go(scene,x,y,dir=1){$('#blende').classList.add('zu');await wait(260);S.scene=scene;S.pos={x,y,dir};recast(true);redraw();manual=null;focus=null;cam=Math.max(0,Math.min(W-vis,x-vis/2));schwips(S.f.runden||0);musik(raum().musik);
+async function go(scene,x,y,dir=1){$('#blende').classList.add('zu');await wait(260);S.scene=scene;S.pos={x,y,dir};recast(true);redraw();manual=null;focus=null;cam=Math.max(0,Math.min(W-vis,x-vis/2));schwips(S.f.runden||0);musik(val(raum().musik,S));
  $('#blende').classList.remove('zu');await wait(260);await raum().enter?.()}
 async function kapitel(n){const k=JSON.parse(JSON.stringify(KAPITEL[n-1].s));
  Object.values(acts).forEach(a=>a.el.remove());acts={};S={v:3,ch:n,...k};save();await go(S.scene,S.pos.x,S.pos.y,S.pos.dir)}
@@ -215,9 +215,28 @@ const LIEDER=[
  {bpm:178,a:[[57,1],[50,1],[52,0],[57,1]],m:[69,0,72,76,0,72,0,76,77,0,74,0,69,0,74,0,76,0,71,68,0,71,0,76,81,0,76,0,72,0,69,0]},
  {bpm:92,a:[[55,0],[60,0],[62,0],[55,0]],m:[67,0,71,0,74,0,71,0,76,0,74,0,72,0,0,0,74,0,72,0,69,0,66,0,67,0,0,0,71,0,74,0]},
  {bpm:168,a:[[45,1],[45,1],[52,0],[45,1]],m:[57,0,60,64,0,60,57,0,0,0,64,0,62,60,57,0,59,0,56,52,0,56,59,0,62,0,59,0,57,0,0,0]}];
-function musik(n){mus=n??0}
+/* Lied 10, die Jukebox: verzerrte Gitarren, Bass und Schlagzeug in Sechzehnteln.
+   Zahl = Powerchord, 1 = abgedämpfter Anschlag auf dem tiefen E, 0 = Pause. Trommeln: B = Bassdrum, S = Snare, X = Bassdrum und Becken. */
+const ROCK={bpm:138,
+ git:[[40,0,1,1,40,0,1,1,41,0,0,40,0,0,1,1],[40,0,1,1,40,0,1,1,43,0,41,0,38,0,0,0],[40,0,1,1,40,0,1,1,41,0,0,40,0,0,1,1],[43,0,0,43,41,0,0,41,38,0,38,0,39,0,39,0],
+  [36,0,0,0,0,0,36,36,0,0,36,0,36,0,0,0],[38,0,0,0,0,0,38,38,0,0,38,0,38,0,0,0],[40,0,0,0,0,0,40,40,0,0,40,0,43,0,0,0],[38,0,0,38,0,0,38,0,39,39,39,39,39,39,39,39]],
+ solo:[[],[],[],[],[76,0,0,0,79,0,0,76,0,0,74,0,72,0,0,0],[74,0,0,0,78,0,0,81,0,0,78,0,74,0,0,0],[76,0,79,0,83,0,0,86,0,0,83,0,79,0,76,0],[81,0,0,78,0,0,74,0,75,0,0,0,0,0,0,0]],
+ tr:['X.B.S.BB..B.S.B.','B.B.S.BB..B.S.B.','B.B.S.BB..B.S.B.','B..BS..BB.B.S.SS','X.B.S...B.B.S...','X.B.S...B.B.S...','X.B.S...B.B.S...','B..BS..BSSSSSSSS']};
+let git=null,rausch=null;
+function verstaerker(){if(git)return;const n=1024,k=new Float32Array(n);for(let i=0;i<n;i++)k[i]=Math.tanh((i*2/(n-1)-1)*9);
+ git=ac.createGain();const w=ac.createWaveShaper(),h=ac.createBiquadFilter(),l=ac.createBiquadFilter(),g=ac.createGain();w.curve=k;w.oversample='2x';h.type='highpass';h.frequency.value=110;l.type='lowpass';l.frequency.value=4200;g.gain.value=.12;git.connect(w).connect(h).connect(l).connect(g).connect(master);
+ rausch=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function saite(n,t,d,v){[-7,7].forEach(c=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=hz(n);o.detune.value=c;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.setValueAtTime(v,t+d*.75);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(git);o.start(t);o.stop(t+d+.02)})}
+function zisch(t,d,v,f,typ='highpass'){const q=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();q.buffer=rausch;b.type=typ;b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);q.connect(b).connect(g).connect(master);q.start(t,Math.random()*.2,d+.02)}
+function rock(t,d){const s=schritt%128,k=s>>4,i=s%16,G=ROCK.git[k],n=G[i],z=ROCK.tr[k][i],m=ROCK.solo[k][i];
+ if(n){let l=1;while(i+l<16&&!G[i+l])l++;if(n===1){saite(40,t,d*.55,.3);ton(28,t,d*.9,'triangle',.14)}else{[0,7,12].forEach(j=>saite(n+j,t,d*l*.96,.3));ton(n-12,t,d*Math.min(l,4)*1.3,'triangle',.17)}}
+ if(m)ton(m,t,d*3.4,'sawtooth',.06);
+ if(z==='B'||z==='X')ton(52,t,.17,'sine',.42,28);if(z==='S'){zisch(t,.17,.2,1400);ton(57,t,.11,'triangle',.3,45)}if(z==='X')zisch(t,1.1,.13,5000);
+ if(i%2===0)zisch(t,i%4?.04:.07,.07,8000)}
+function musik(n){n=n??0;if(n!==mus&&(n===10||mus===10)){schritt=0;if(ac)naechst=Math.max(naechst,ac.currentTime+.12)}mus=n}
 function spiel(){if(!ac||ac.state!=='running')return;if(naechst<ac.currentTime-.3)naechst=ac.currentTime+.05;
- while(naechst<ac.currentTime+.18){const L=LIEDER[mus],s=schritt%32,d=60/L.bpm/2,k=L.a[s>>3],t=naechst,b=L.drei?schritt%6:s%8;
+ while(naechst<ac.currentTime+.18){if(mus===10){verstaerker();const d=60/ROCK.bpm/4;rock(naechst,d);schritt++;naechst+=d;continue}
+  const L=LIEDER[mus],s=schritt%32,d=60/L.bpm/2,k=L.a[s>>3],t=naechst,b=L.drei?schritt%6:s%8;
   if(L.drei){if(b===0)ton(k[0]-12,t,d*2.4,'triangle',.26);if(b===2||b===4)[0,k[1]?3:4,7].forEach(i=>ton(k[0]+12+i,t,d*1.2,'triangle',.05))}else if(b===0||b===3||b===6)ton(k[0]-12+(b===6?7:0),t,d*1.8,'triangle',.26);
   if(!L.drei&&(b===2||b===4||b===7))[0,k[1]?3:4,7].forEach(i=>ton(k[0]+12+i,t,d*.6,'square',.022));
   const m=L.m[s];if(m&&(schritt>>5)%3<2)ton(m,t,d*1.9,'triangle',.13);
