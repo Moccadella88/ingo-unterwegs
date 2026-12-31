@@ -73,3 +73,12 @@ h1 span{display:block;font-size:.46em;color:#ffd84a;text-shadow:0 3px #170b20,2p
 .spr{display:inline-flex;gap:6px;margin-top:14px}.spr button{background:#170b20;font-size:16px;padding:8px 16px;margin:0!important}.spr button[aria-pressed=true]{background:#7fe3ff;color:#170b20}
 #titeltext .spr{margin-top:12px}
 @media(max-width:420px){#leiste{gap:4px}#leiste button{padding:6px 9px}#leiste .ic{padding:6px 7px}}
+
+/* Ingo unterwegs */
+.kopf{transform-origin:0 -140px}.tippt .kopf{transform:rotate(13deg)}.guckt .kopf{transform:rotate(-6deg)}
+.fahrt{animation:fahrt 3.2s infinite linear}@keyframes fahrt{to{transform:translateX(-480px)}}
+.lacht .fig{animation:lachen .16s infinite alternate ease-in-out}@keyframes lachen{from{transform:translateY(0) rotate(-1.500deg)}to{transform:translateY(-6px) rotate(2deg)}}
+.lacht .m0{opacity:0}.lacht .mA{opacity:1}
+.schnarcht .fig{animation:atmen 2.4s infinite alternate ease-in-out}@keyframes atmen{from{transform:none}to{transform:translateY(-3px) rotate(2deg)}}
+.rumpel{animation:rumpel .34s infinite alternate ease-in-out}@keyframes rumpel{to{transform:translateY(-2px)}}
+.flacker{animation:flacker 1.1s infinite step-end}@keyframes flacker{0%{opacity:1}40%{opacity:.25}48%{opacity:1}70%{opacity:.4}76%{opacity:1}}

@@ -1,16 +1,17 @@
-/* Startet jedes Kapitel, tippt jeden Hotspot der Startszene an und probiert alle Verben. Meldet Fehler und fehlende Übersetzungen. */
+/* Aufruf: node tests/pruefen.cjs [desktop|hoch|quer] [de|en] [Kapitelnummer, leer = alle]
+   Startet jedes Kapitel, tippt jeden Hotspot der Startszene an und probiert alle Verben. Meldet Fehler und fehlende Übersetzungen. */
 const {chromium}=require('playwright');
-const mode=process.argv[2]||'desktop',lang=process.argv[3]||'de';
+const mode=process.argv[2]||'desktop',lang=process.argv[3]||'de',nur=+process.argv[4]||0;
 const V={desktop:{viewport:{width:1280,height:800}},hoch:{viewport:{width:390,height:760},hasTouch:true,isMobile:true,deviceScaleFactor:2},quer:{viewport:{width:844,height:390},hasTouch:true,isMobile:true}}[mode];
 (async()=>{const b=await chromium.launch(),p=await(await b.newContext(V)).newPage(),fehler=[];
  require('fs').mkdirSync('tests/bilder',{recursive:true});const bild=n=>p.screenshot({path:`tests/bilder/${mode}-${lang}-${n}.png`});
  p.on('pageerror',e=>fehler.push(e.message));p.on('console',m=>m.type()=='error'&&!/ERR_|Failed to load/.test(m.text())&&fehler.push(m.text()));
- await p.addInitScript(l=>localStorage.setItem('ingo-unterwegs-1l',l),lang);await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(700);await bild('titel');
+ await p.addInitScript(l=>localStorage.setItem('ingo-unterwegs-1l',l),lang);await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(700);if(nur<2)await bild('titel');
  const tippe=(x,y)=>V.hasTouch?p.touchscreen.tap(x,y):p.mouse.click(x,y);
  /* spielt die laufende Szene zu Ende, nimmt bei Fragen Antwort n */
  const frei=async(n=0)=>{for(let i=0;i<600;i++){const s=await p.evaluate(()=>[Spiel.test.busy(),!!Spiel.test.wahl()&&document.querySelectorAll('#wahl button').length]);if(s[1])await p.evaluate(i=>document.querySelectorAll('#wahl button')[i].click(),n%s[1]);else if(s[0])await p.evaluate(()=>Spiel.test.skip());else return;await p.waitForTimeout(20)}throw Error('hängt')};
  const kapitel=await p.evaluate(()=>KAPITEL.length);
- for(let k=1;k<=kapitel;k++){await p.evaluate(k=>{document.querySelector('#b-menue').click();document.querySelector(`#kapitel2 [data-kap="${k}"]`).click()},k);await p.waitForTimeout(3200);await bild(k+'-rede');await frei();
+ for(let k=nur||1;k<=(nur||kapitel);k++){await p.evaluate(k=>{document.querySelector('#b-menue').click();document.querySelector(`#kapitel2 [data-kap="${k}"]`).click()},k);await p.waitForTimeout(3200);await bild(k+'-rede');await frei();
   await p.click('#b-zeigen');await p.waitForTimeout(150);await bild(k+'-zeigen');await p.click('#b-zeigen');
   const ids=await p.evaluate(()=>Spiel.test.spots().map(h=>h.id||h.a));
   for(const id of ids){

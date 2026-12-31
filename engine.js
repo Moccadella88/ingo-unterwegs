@@ -8,18 +8,20 @@ const VERBEN=[['look','Schau an'],['talk','Rede mit'],['take','Nimm'],['use','Be
 const val=(v,...a)=>typeof v==='function'?v(...a):v;
 const raum=()=>RAEUME[S.scene];
 /* Wer nicht gesteuert wird, läuft mit, solange f.duo gesetzt ist */
-const ABSTAND=106;
+/* Abstand der mitlaufenden Figur, f.eng: Arm in Arm */
+const abstand=()=>S.f.eng?64:106;
 const partner=()=>S.ctrl==='ingo'?'susi':'ingo';
 /* Bricht alte Abläufe ab, sobald ein neuer Spielstand geladen wird */
 const guard=p=>{const r=run;return p.then(v=>r===run?v:new Promise(()=>{}))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Figuren ---------- */
-function bild(id){const o={...FIGUREN[id],...(KLEID[id]?.(S)||{})};
+const fg=id=>({...FIGUREN[id],...(KLEID[id]?.(S)||{})});
+function bild(id){const o=fg(id);
  if(o.bild){const h=190*(o.h||1);const im=(src,c)=>`<image class="${c}" href="${src}" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
   return `<g class="fig foto${o.bildRede?' r':''}${o.bildGeh?' g':''}">${im(o.bild,'steh')}${o.bildRede?im(o.bildRede,'rede'):''}${o.bildGeh?im(o.bildGeh,'geh'):''}</g>`}
- return `<g transform="scale(${o.h||1})">${dummy({...o,id})}</g>`}
-function mk(id,x,y,dir){const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','akteur');el.innerHTML=`<ellipse cx="4" cy="0" rx="${44*(FIGUREN[id].dick||1)}" ry="10" fill="url(#fussschatten)"/><g class="dreh">${bild(id)}</g>`;
+ return `<g transform="${o.liegt?`translate(${100*o.liegt} ${-(o.hoch||0)}) rotate(${-90*o.liegt}) `:o.lehnt||o.hoch?`translate(0 ${-(o.hoch||0)}) rotate(${o.lehnt||0}) `:''}scale(${o.h||1})">${dummy({...o,id})}</g>`}
+function mk(id,x,y,dir){const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','akteur');el.innerHTML=`<ellipse cx="4" cy="0" rx="${44*(FIGUREN[id].dick||1)}" ry="10" fill="url(#fussschatten)" ${fg(id).hoch?'opacity="0"':''}/><g class="dreh">${bild(id)}</g>`;
  const a={id,x,y,dir:dir||1,el};layer.append(el);acts[id]=a;pos(a);farbenEintragen();return a}
 function pos(a){a.el.setAttribute('transform',`translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);a.el.querySelector('.dreh').setAttribute('transform',`scale(${a.dir} 1)`);a.el.dataset.y=a.y;a.el.classList.toggle('links',a.dir<0)}
 function sort(){const k=[...layer.children];const s=k.slice().sort((a,b)=>a.dataset.y-b.dataset.y);if(s.some((e,i)=>e!==k[i]))layer.append(...s)}
@@ -30,7 +32,7 @@ function redraw(){bgEl.innerHTML=KULISSE[S.scene](S);layer.querySelectorAll('.de
 function recast(neu){const c=(raum().cast?.(S)||[]).slice();
  if(neu){Object.values(acts).forEach(a=>a.el.remove());acts={}}
  if(!acts[S.ctrl])mk(S.ctrl,S.pos.x,S.pos.y,S.pos.dir);
- if(S.f.duo){const l=raum(),w=val(l.walk,S);let lx=S.pos.x-S.pos.dir*ABSTAND;if(lx<w[0]||lx>w[1])lx=S.pos.x+S.pos.dir*ABSTAND;c.push({id:partner(),x:lx,y:Math.max(w[2],S.pos.y-6),dir:S.pos.dir})}
+ if(S.f.duo){const l=raum(),w=val(l.walk,S);let lx=S.pos.x-S.pos.dir*abstand();if(lx<w[0]||lx>w[1])lx=S.pos.x+S.pos.dir*abstand();c.push({id:partner(),x:lx,y:Math.max(w[2],S.pos.y-6),dir:S.pos.dir})}
  const ids=c.map(a=>a.id).concat(S.ctrl);
  for(const id in acts)if(!ids.includes(id)){acts[id].el.remove();delete acts[id]}
  for(const a of c)if(!acts[a.id])mk(a.id,a.x,a.y,a.dir);
@@ -47,7 +49,7 @@ const put=(id,x,y,d)=>{if(acts[id]){Object.assign(acts[id],{x,y,dir:d});pos(acts
 const remove=id=>{acts[id]?.el.remove();delete acts[id]};
 const wait=ms=>guard(fast?Promise.resolve():sleep(ms));
 async function spieler(x,y){const w=val(raum().walk,S);x=Math.max(w[0],Math.min(w[1],x));y=Math.max(w[2],Math.min(w[3],y));manual=null;focus=null;
- const a=me(),l=S.f.duo&&acts[partner()];if(l&&Math.abs(x-a.x)>20){const d=x>a.x?1:-1;setTimeout(()=>acts[l.id]===l&&!busy&&gehe(l,Math.max(w[0],Math.min(w[1],x-d*ABSTAND)),Math.max(w[2],y-6)),180)}
+ const a=me(),l=S.f.duo&&acts[partner()];if(l&&Math.abs(x-a.x)>20){const d=x>a.x?1:-1;setTimeout(()=>acts[l.id]===l&&!busy&&gehe(l,Math.max(w[0],Math.min(w[1],x-d*abstand())),Math.max(w[2],y-6)),S.f.eng?0:180)}
  return gehe(a,x,y)}
 
 /* ---------- Kamera und Layout ---------- */
@@ -61,7 +63,7 @@ function kamera(){let c=manual;if(c==null){const a=acts[focus]||me();c=a?a.x-vis
  svg.style.transform=hinten.style.transform=`translate3d(${-cam*scale}px,0,0)`;$('#marken').style.transform=`translate3d(${-cam*scale}px,0,0)`;
  $('#li').hidden=titel||cam<12;$('#re').hidden=titel||cam>W-vis-12;
  if(!talkEl.hidden&&talkEl.dataset.id){const a=acts[talkEl.dataset.id],vw=vis*scale,w=talkEl.offsetWidth,h=talkEl.offsetHeight;
-  let x=vw/2,y=16+h;if(a){const o=FIGUREN[a.id];x=(a.x-cam)*scale;y=(a.y-(o.sitzt?172:212)*(o.h||1))*scale}
+  let x=vw/2,y=16+h;if(a){const o=fg(a.id);x=(a.x-cam)*scale;y=(a.y-(o.hoch||0)-(o.liegt?70:o.sitzt?172:212)*(o.h||1))*scale}
   const oben=innerWidth<600||document.body.classList.contains('quer')?52:14;
   talkEl.style.transform=`translate(${Math.max(8,Math.min(vw-w-8,x-w/2))}px,${Math.max(oben,y-h)}px)`}}
 (function tick(){if(S&&!titel)kamera();requestAnimationFrame(tick)})();
@@ -90,7 +92,7 @@ async function script(fn){if(busy)return;const r=++run;busy=true;moveTok++;ui();
 async function go(scene,x,y,dir=1){$('#blende').classList.add('zu');await wait(260);S.scene=scene;S.pos={x,y,dir};recast(true);redraw();manual=null;focus=null;cam=Math.max(0,Math.min(W-vis,x-vis/2));schwips(S.f.runden||0);musik(raum().musik);
  $('#blende').classList.remove('zu');await wait(260);await raum().enter?.()}
 async function kapitel(n){const k=JSON.parse(JSON.stringify(KAPITEL[n-1].s));
- Object.values(acts).forEach(a=>a.el.remove());acts={};S={v:2,ch:n,...k};save();await go(S.scene,S.pos.x,S.pos.y,S.pos.dir)}
+ Object.values(acts).forEach(a=>a.el.remove());acts={};S={v:3,ch:n,...k};save();await go(S.scene,S.pos.x,S.pos.y,S.pos.dir)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const m=Math.max(S.ch,+localStorage.getItem(KEY+'k')||1);localStorage.setItem(KEY+'k',m)}catch{}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&RAEUME[s.scene]&&s.f?s:null}catch{return null}};
 const give=i=>{if(!S.inv.includes(i))S.inv.push(i);sfx('ding');ui()};
@@ -100,7 +102,7 @@ const floskel=k=>{const l=FLOSKELN[k];S.z=(S.z||0)+1;return l[S.z%l.length]};
 async function antwort(v,arg=S){v=typeof v==='function'?await v(arg):v;if(Array.isArray(v))for(const t of v)await say('ich',t);else if(typeof v==='string')await say('ich',v)}
 
 /* ---------- Hotspots ---------- */
-function rect(h){if(h.a){const a=acts[h.a];if(!a)return null;const o=FIGUREN[h.a],w=72*(o.dick||1);return[a.x-w/2,a.y-(o.sitzt?165:205)*(o.h||1),w,(o.sitzt?165:205)*(o.h||1)]}return h.r}
+function rect(h){if(h.a){const a=acts[h.a];if(!a)return null;const o=fg(h.a),w=72*(o.dick||1);if(o.liegt)return[a.x-100,a.y-(o.hoch||0)-45,200,80];return[a.x-w/2,a.y-(o.sitzt?165:205)*(o.h||1),w,(o.sitzt?165:205)*(o.h||1)]}return h.r}
 const nm=h=>tr(val(h.n,S)||FIGUREN[h.a]?.name);
 const dn=i=>tr(DINGE[i].n);
 const SATZ={de:{geh:z=>`Gehe: ${z}`,look:z=>`Schau ${z} an`,talk:z=>`Rede mit ${z}`,take:z=>`Nimm ${z}`,use:z=>`Benutze ${z}`,open:z=>`Öffne ${z}`,give:()=>'Gib ...',mit:(a,b)=>`Benutze ${a} mit ${b}`,an:(a,b)=>`Gib ${a} an ${b}`,ziel:z=>`Ziel: ${z}`,hoert:z=>`${z} hört mir zu. Das ist mehr, als ich gewohnt bin.`},
@@ -140,6 +142,9 @@ function marken(){const m=$('#marken');if(!m)return;m.replaceChildren();schilder
 function schwips(n){const da=!!raum()?.schwips;view.style.setProperty('--sw',da?n*.3+'deg':'0deg');view.classList.toggle('schwankt',da&&n>1)}
 function tanz(l,an){for(const id of l){const e=acts[id]?.el;e?.classList.toggle('tanzt',an==1);e?.classList.toggle('walzer',an==2);e?.classList.toggle('faellt',an==3);e?.classList.toggle('schunkelt',an==4)}}
 function neu(id){const e=acts[id]?.el;if(e){e.querySelector('.dreh').innerHTML=bild(id);farbenEintragen()}}
+/* Steuerung an eine andere Figur geben, die schon in der Szene steht */
+function wechsel(id){const a=acts[id];S.ctrl=id;if(a)S.pos={x:a.x,y:a.y,dir:a.dir};ui()}
+const klasse=(id,k,an)=>acts[id]?.el.classList.toggle(k,!!an);
 const wackel=id=>{const e=acts[id]?.el;e?.classList.add('wackelt');setTimeout(()=>e?.classList.remove('wackelt'),600)};
 function dialog(id,auf){for(const d of['#menue','#hilfe','#keinvoll'])$(d).hidden=true;if(id)$(id).hidden=!auf}
 
@@ -185,9 +190,9 @@ function kapitelListe(ziel){$(ziel).replaceChildren(...STORYS.flatMap((s,n)=>{co
 function starte(fn){dialog();titel=false;$('#titel').hidden=true;$('#abspann').hidden=true;run++;busy=false;wahl=null;fast=false;$('#wahl').replaceChildren();$('#karte').hidden=true;talkEl.hidden=true;verb=item=null;tonAn();layout();script(fn)}
 function zeigTitel(){run++;busy=false;wahl=null;fast=false;talkEl.hidden=true;$('#karte').hidden=true;$('#abspann').hidden=true;titel=true;$('#titel').hidden=false;$('#weiter').hidden=!load();$('#kap').hidden=true;musik(0)}
 $('#neu').onclick=()=>starte(()=>kapitel(STORYS[0].von));
-$('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==2){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
+$('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==3){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
 $('#kapbtn').onclick=()=>{$('#kap').hidden=!$('#kap').hidden;kapitelListe('#kap')};
-async function abspann(){await wait(900);$('#abspann').hidden=false;musik(8);S=JSON.parse(JSON.stringify({v:2,ch:KAPITEL.length,...KAPITEL.at(-1).s}));save();await new Promise(()=>{})}
+async function abspann(){await wait(900);$('#abspann').hidden=false;musik(8);S=JSON.parse(JSON.stringify({v:3,ch:KAPITEL.length,...KAPITEL.at(-1).s}));save();await new Promise(()=>{})}
 $('#nochmal').onclick=zeigTitel;
 
 /* ---------- Ton ---------- */
@@ -220,9 +225,9 @@ function spiel(){if(!ac||ac.state!=='running')return;if(naechst<ac.currentTime-.
 function sfx(n){if(!ac||!laut||fast)return;const t=ac.currentTime+.01,q=(l,ty='square',v=.08)=>l.forEach(([n,o,d,e])=>ton(n,t+o,d,ty,v,e));
  ({ding:()=>q([[84,0,.09],[91,.08,.2]],'triangle',.16),plopp:()=>q([[55,0,.12,79]],'sine',.3),stempel:()=>q([[36,0,.18,24],[40,.02,.1,28]],'triangle',.6),alarm:()=>q([[81,0,.16],[76,.18,.16],[81,.36,.16],[76,.54,.16]]),
  tasten:()=>q([[79,0,.08],[83,.13,.08],[76,.26,.08],[86,.39,.08]],'sine',.18),ring:()=>q([[88,0,.3],[84,.05,.3]],'sine',.15),kasse:()=>q([[88,0,.06],[93,.07,.06],[100,.14,.35]],'triangle',.18),zug:()=>q([[69,0,.7],[73,0,.7],[45,.5,1.6,57]],'sawtooth',.05),
- quietsch:()=>q([[86,0,.12,98],[98,.14,.14,84]],'sine',.22),gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
+ quietsch:()=>q([[86,0,.12,98],[98,.14,.14,84]],'sine',.22),gong:()=>q([[79,0,.6],[75,.25,.6],[72,.5,.9]],'sine',.25),schluck:()=>q([[50,0,.1,60],[52,.16,.1,62]],'sine',.3),treffer:()=>q([[72,0,.07],[79,.07,.07],[84,.14,.2]]),tipp:()=>q([[74+Math.random()*5|0,0,.03]],'square',.05),hupe:()=>q([[62,0,1.1],[66,0,1.1]],'sawtooth',.09),schnarch:()=>q([[38,0,.7,43],[45,.8,.5,36]],'sawtooth',.05),tuer:()=>q([[57,0,.12],[50,.14,.2]],'triangle',.2),prost:()=>q([[96,0,.5],[103,.03,.6]],'triangle',.2),auto:()=>q([[33,0,1.6,45]],'sawtooth',.09)})[n]?.()}
 
 function init(){$('#b-tipp').hidden=false;setzeSprache(sprache);farbenEintragen();layout();addEventListener('resize',layout);new ResizeObserver(layout).observe(document.documentElement);zeigTitel()}
-return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,schwips,tanz,neu,musik,abspann,init,
+return{get S(){return S},get mus(){return mus},D,say,walk,face,put,remove,wait,choose,give,drop,go,card,redraw,sfx,has,kapitel,wackel,wechsel,klasse,wo:id=>acts[id],schwips,tanz,neu,musik,abspann,init,
  test:{busy:()=>busy,wahl:()=>wahl,treffer,skip:ueberspringen,spots,rect,pan:x=>{manual=Math.max(0,Math.min(W-vis,x-vis/2));cam=manual},schirm:(x,y)=>{const b=view.getBoundingClientRect();return[b.left+(x-cam)*scale,b.top+y*scale]}}}
 })();

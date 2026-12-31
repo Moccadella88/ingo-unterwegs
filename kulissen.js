@@ -46,3 +46,11 @@ const haus=(d,dach,f,g,fen)=>P(d,f,O)+P(dach,g,O)+fen.map(([x,y,w=42,h=46],i)=>P
 
 /* Jede Welt trägt ihre Schauplätze selbst ein: KULISSE.name=S=>'...' (Hintergrund), DEKO.name=S=>[{y,s}] (Teile mit Tiefe) */
 const KULISSE={},DEKO={};
+/* ---------- Bausteine ---------- */
+const gl='stroke="#1a1014" stroke-width="1.6" stroke-linejoin="round"';
+const nachtD=(o,l='')=>({y:998,s:`<g pointer-events="none">${R(0,0,960,400,'#0a1238',`opacity="${o}"`)}${l}</g>`});
+const kiste=(x,y,w,h,t='')=>kasten(x,y,w,h,'#c4905a')+P(`M${x+w*.42} ${y+3}h${w*.16}v${h*.4}h-${w*.16}z`,'#e6c08a','opacity=".8"')+(t?T(x+w/2,y+h*.72,Math.min(15,w/7),t,'#8b1f1f'):'');
+const sofaS=(x,y,f='#a8483c')=>P(`M${x-6} ${y}h236l40 22H${x+30}Z`,N,'opacity=".4"')+P(`M${x+10} ${y-108}Q${x+112} ${y-122} ${x+214} ${y-108}L${x+218} ${y-38}H${x+6}Z`,f,O)+P(`M${x+112} ${y-114}v72`,'none',`stroke="${N}" stroke-width="2" opacity=".5"`)+P(`M${x+16} ${y-54}H${x+210}L${x+216} ${y-24}H${x+10}Z`,misch(f,.12),O)+P(`M${x+8} ${y-28}H${x+218}V${y-6}H${x+8}Z`,misch(f,-.2),O)+P(`M${x-8} ${y-72}q14-14 28 0v66H${x-6}ZM${x+206} ${y-72}q14-14 28 0L${x+232} ${y-6}H${x+206}Z`,f,O)+P(`M${x+2} ${y-6}h12v8H${x+4}zM${x+212} ${y-6}h12l-2 8h-10z`,'#2a160c')+P(`M${x+34} ${y-90}q16-10 34-2l4 34q-20 6-36 0z`,'#e8b23c',O);
+const pflanze=(x,y)=>`<g transform="translate(${x} ${y})">${P('M-8 0V-30q0-10 8-10t8 10V0zM-8-12h-6q-6 0-6-8v-5h6v6h6zM8-16h6q6 0 6-8v-5h-6v6H8z','#3f9a5a',O)}${P('M-13-2h26l-4 18H-9z','#c4633a',O)}</g>`;
+const fensterD=(x,y,w,h,n,o='')=>R(x-8,y-8,w+16,h+16,'#e6dcc8',O)+R(x,y,w,h,n?'#1a2450':'#8ec4e0',O)+(n?`<circle cx="${x+w*.72}" cy="${y+h*.24}" r="${Math.min(11,w*.12)}" fill="#fff4c4"/>`+mehr(5,i=>R(x+8+i*w/5.4,y+h*.58+(i%2)*12,w/7,h*.42-(i%2)*12,'#0c1230')+R(x+11+i*w/5.4,y+h*.68+(i%2)*10,5,6,i%2?'#ffd36e':'#40508a')):P(`M${x} ${y+h*.75}q${w*.25}-${h*.2} ${w*.5}-${h*.05}t${w*.5}-${h*.05}V${y+h}H${x}Z`,'#5a9a6a'))+o+P(`M${x+w/2} ${y}v${h}M${x} ${y+h*.45}h${w}`,'none','stroke="#e6dcc8" stroke-width="5"')+P(`M${x+w*.1} ${y+h*.9}L${x+w*.4} ${y+4}h${w*.14}L${x+w*.24} ${y+h*.9}Z`,'#fff','opacity=".14"');
+const WAND={wand:'#8a6a4a',links:'#5a3f30',rechts:'#6b4c38',decke:'#2a1a1c',sockel:'#6b4a34',leiste:'#c9944f',balken:'#3a2420',boden:['#8a5a3c','#7a4c34','#96664a'],lx:.5};
