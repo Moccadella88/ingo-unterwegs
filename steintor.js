@@ -14,7 +14,7 @@ async function chat(name,zeilen,langsam){const f=F();f.frau=name;f.chat=[];redra
   else if(w=='x'){sfx('alarm');blase('x',t);await say('pc',t)}
   else await D(t)}}
 
-WELT({t:'Steintor',ende:['Das war die Nacht.','Ingo hat hervorragend geschlafen. Susi hat jetzt Rücken. Tobis Waschmaschine wurde zehn.'],
+WELT({t:'Steintor',
  kapitel:[
   LEVEL('Hi, na wie geht\'s?','bude','ingo',[],445,340,1,{sitzt:1}),
   LEVEL('Die Fahrt in die Kammer','auto','ingo',[],600,372,1),

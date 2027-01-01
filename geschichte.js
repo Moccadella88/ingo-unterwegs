@@ -9,7 +9,7 @@ const KAPITEL=[], STORYS=[], RAEUME={}, KOMBI={}, SELBST={};
 /* Meldet eine Welt an. Kapitel zählen in jeder Welt ab 1.
    t Name, kapitel [LEVEL(...)], raeume, tipp(S,nr) => [Ziel, Lösung], optional kombi und selbst.
    Reihenfolge der Welten = Reihenfolge der Dateien in index.html. Neue Welten hinten anhängen, sonst passen alte Spielstände nicht. */
-function WELT(w){const von=KAPITEL.length+1;KAPITEL.push(...w.kapitel);STORYS.push({t:w.t,von,bis:KAPITEL.length,tipp:w.tipp,ende:w.ende});
+function WELT(w){const von=KAPITEL.length+1;KAPITEL.push(...w.kapitel);STORYS.push({t:w.t,von,bis:KAPITEL.length,tipp:w.tipp});
  Object.assign(RAEUME,w.raeume);Object.assign(KOMBI,w.kombi);Object.assign(SELBST,w.selbst)}
 const LEVEL=(t,scene,ctrl,inv,x,y,dir,f={})=>({t,s:{scene,ctrl,inv,pos:{x,y,dir},f}});
 const welt=()=>STORYS.find(s=>S_().ch>=s.von&&S_().ch<=s.bis);

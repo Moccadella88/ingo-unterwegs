@@ -2,8 +2,7 @@
    Aufruf: node tests/durchspielen.cjs [desktop|hoch|quer] [de|en] [Kapitelnummer, leer = alle]
    Schritte: [Verb|null, Hotspot] | ['i',Gegenstand,Hotspot] | ['k',Gegenstand,Gegenstand] | ['ich',Gegenstand]; Liste am Ende = Antworten */
 const {chromium}=require('playwright');
-/* viertes Argument: Kapitelnummer oder Bereich wie 11-20 */
-const mode=process.argv[2]||'desktop',lang=process.argv[3]||'de',[von,bis]=(process.argv[4]||'1-99').split('-').map(Number);
+const mode=process.argv[2]||'desktop',lang=process.argv[3]||'de',nur=+process.argv[4]||0;
 const V={desktop:{viewport:{width:1280,height:800}},hoch:{viewport:{width:390,height:760},hasTouch:true,isMobile:true,deviceScaleFactor:2},quer:{viewport:{width:844,height:390},hasTouch:true,isMobile:true}}[mode];
 const L={
  1:[['use','pc',['0']],['look','trikot'],['use','pc',['1']],[null,'raus'],['open','rtasche'],['use','pc'],['talk','tobi'],['take','kuehl'],['i','bierzu','tobi'],['i','bierzu','pokal'],['i','bierauf','tobi'],['take','ritze'],['i','taste','pc'],['i','taste','susi'],['open','rtasche'],['k','tape','taste'],['i','tastet','pc'],['use','pc'],['use','pc'],['open','wtasche'],['ich','kappe'],['use','pc'],['use','lampe'],['use','pc'],[null,'raus'],['open','kuehl'],[null,'raus']],
@@ -20,17 +19,7 @@ const L={
  8:[['talk','sascha'],['talk','sascha'],['use','ingo'],['take','sessel'],['open','sep'],['i','kissen8','sessel'],['use','ingo'],['talk','sascha'],['i','eis','ingo'],['use','klingel'],['talk','ingo',['2']],['take','ingo'],['talk','sascha'],['k','ingohandy','kabel'],['i','ingohandyv','ingo'],['ich','susihandy',['1']],['ich','susihandy',['2']],['use','ingo'],[null,'raus']],
  9:[[null,'unten'],['use','sessel'],[null,'unten'],['i','marke','moni',['0']],['i','pelz','moni'],[null,'hoch'],['talk','ingo'],[null,'unten'],['i','jacken','moni'],[null,'hoch'],['talk','rocko'],['talk','ingo'],[null,'unten'],['talk','moni'],[null,'hoch'],['take','theke'],['i','leerglaeser','rocko'],[null,'unten'],['i','pfandgeld','moni'],[null,'hoch'],['use','ingo'],[null,'strasse'],['talk','toni'],['ich','susihandy',['0']],['ich','susihandy',['1']],['use','taxi']],
  10:[['take','karre'],['use','licht'],['take','karre'],['take','wagen'],['k','karre','gurt10'],['i','karreg','ingo'],[null,'treppe'],['talk','krause',['0','2','1']],[null,'treppe'],['take','netz'],['i','oel10','ingo'],['take','blume'],[null,'treppe'],[null,'tuer'],
-  ['take','ball'],['take','kiste'],['open','schrank'],['open','schrank'],['i','bkiste','mitte'],['i','rball','mitte'],['i','bkiste','mitte'],['i','kissen10','mitte'],['i','rball','mitte'],['i','bkiste','mitte'],['i','brett10','mitte'],['i','kissen10','mitte'],['use','mitte'],['use','arm'],['use','wecker'],['use','creme'],['take','hemd'],['take','kissenb'],['k','hemd10','kissen10'],['i','ersatz','arm']],
- 11:[['use','plane'],['use','hantel'],['open','urlaub'],['i','creme14','hantel'],['take','tanne'],['ich','kugel'],['k','haken','rad14'],['i','rad14f','plane'],['use','raus'],['look','zettel'],['take','k_p'],['take','k_w'],['take','k_r'],['take','k_f'],['take','k_f'],['take','k_r'],['take','k_p'],['take','k_w'],['use','raus']],
- 12:[['talk','rene'],['talk','hilde'],['talk','jonas',['3','1']],['i','brezel','schwan'],['i','hut','hilde'],['use','box',['0','2']]],
- 13:[...[['0','v_f','tobi'],['1','v_r','jonas'],['2','v_p','matze'],['2','v_p','susi'],['3','v_w','jens'],['3','v_w','rene']].flatMap(([a,i,p])=>[['take','wagen',[a]],['i',i,p]]),['use','links'],['talk','jupp'],['use','r2',['r','g','b']],['use','r2',['b','g','r']],['talk','zottel'],['talk','jupp',['2']],['use','raus'],['take','wagen'],['talk','matze'],['use','links'],['i','v_w','hauke'],['i','kappe3','zottel'],['use','r2'],['use','raus']],
- 14:[['use','wagen'],['talk','rene'],['talk','jonas',['1']],['use','wagen'],['talk','rene',['2']],['use','wagen'],['talk','tobi',['0']],['use','wagen'],['talk','jens',['1']],['talk','eis1',['0','1','2']]],
- 15:[['use','wagen0'],['talk','rene',['2']],['talk','matze',['1']],['take','stein'],['i','stein14','wagen0'],['use','wagen0'],['use','wagen1'],['use','busch'],['use','radler'],['talk','susi'],['talk','ingo',['3','2']]],
- 16:[['talk','ingo',['0','9']],['talk','cem',['3','2','0','4','1']],['open','kuehl'],['i','ayran','jens'],['i','folie','cem']],
- 17:[['talk','ayse'],['i','fuenfzig','manni'],['i','schneekugel','olga'],['i','muenz7','ayse'],['i','bier7a','ingo'],['use','weg']],
- 18:[['look','schild'],['talk','gisela',['0','1']],['i','doener8','hdieter'],['talk','werner'],['use','automat',['0','3','5']],['talk','ingo']],
- 19:[['talk','petersen'],['use','ingo'],['use','melonen',['1']],['use','kasse',['1','2','3']]],
- 20:[['i','melonen','bank'],['ich','bier10'],['take','bank'],['use','weg'],['i','erdb','gans'],['i','melonen','bank'],['ich','bier10'],['take','bank'],['use','weg'],['i','melonen','susi'],['ich','bier10'],['take','susi'],['use','weg'],['i','melonen','tobi'],['i','erdb','jonas'],['i','bier10','rene',['1','1']]]
+  ['take','ball'],['take','kiste'],['open','schrank'],['open','schrank'],['i','bkiste','mitte'],['i','rball','mitte'],['i','bkiste','mitte'],['i','kissen10','mitte'],['i','rball','mitte'],['i','bkiste','mitte'],['i','brett10','mitte'],['i','kissen10','mitte'],['use','mitte'],['use','arm'],['use','wecker'],['use','creme'],['take','hemd'],['take','kissenb'],['k','hemd10','kissen10'],['i','ersatz','arm']]
 };
 async function spiele(b,k){const c=await b.newContext(V),p=await c.newPage(),aus=[];await p.addInitScript(l=>localStorage.setItem('ingo-unterwegs-1l',l),lang);p.on('pageerror',e=>aus.push('JS '+e.message));p.on('console',m=>m.type()=='error'&&!/ERR_|Failed to load/.test(m.text())&&aus.push('JS '+m.text()));
  await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(600);let n=0;const shot=x=>p.screenshot({path:`tests/bilder/${mode}-${lang}-${k}-${x}.png`});
@@ -47,8 +36,8 @@ async function spiele(b,k){const c=await b.newContext(V),p=await c.newPage(),aus
    else if(s[0]=='ich'){await click(`#inv [data-i=${s[1]}]`);await p.evaluate(()=>Spiel.test.pan(Spiel.S.pos.x));await p.waitForTimeout(60);await tap(...await p.evaluate(()=>{const S=Spiel.S;return Spiel.test.schirm(S.pos.x,S.pos.y-90)}))}
    else{if(s[0])await click(`#verben [data-v=${s[0]}]`);await hs(s[1])}
    let da=false;for(let i=0;i<120&&!da;i++){da=await p.evaluate(()=>Spiel.test.busy());if(!da)await p.waitForTimeout(40)}if(!da)aus.push('reagiert nicht: '+JSON.stringify(s));await frei(cs)}
-  s=null;await p.waitForTimeout(200);const e=await p.evaluate(()=>[Spiel.S.ch,!document.querySelector('#abspann').hidden]);await shot('ende');if(k%10==0?!e[1]:e[0]!==k+1)throw Error('Ende nicht erreicht, Stand '+JSON.stringify(await p.evaluate(()=>[Spiel.S.scene,Spiel.S.inv,Spiel.S.f])))}
+  s=null;await p.waitForTimeout(200);const e=await p.evaluate(()=>[Spiel.S.ch,!document.querySelector('#abspann').hidden]);await shot('ende');if(k==10?!e[1]:e[0]!==k+1)throw Error('Ende nicht erreicht, Stand '+JSON.stringify(await p.evaluate(()=>[Spiel.S.scene,Spiel.S.inv,Spiel.S.f])))}
  catch(e){aus.push('FEHLER '+e.message.split('\n')[0]+' bei '+JSON.stringify(s)+' '+JSON.stringify(await p.evaluate(()=>[Spiel.S.ch,Spiel.S.scene,Spiel.S.inv,Spiel.S.f]).catch(()=>0)));await shot('fehler')}
  console.log(mode,lang,'Kapitel',k,aus.length?aus.join('\n   '):'ok');const f=await p.evaluate(()=>[...FEHLT]);await c.close();return[aus.length,f]}
-(async()=>{require('fs').mkdirSync('tests/bilder',{recursive:true});const b=await chromium.launch(),r=await Promise.all(Object.keys(L).map(Number).filter(k=>k>=von&&k<=(bis||von)).map(k=>spiele(b,k)));
+(async()=>{require('fs').mkdirSync('tests/bilder',{recursive:true});const b=await chromium.launch(),r=await Promise.all((nur?[nur]:Object.keys(L).map(Number)).map(k=>spiele(b,k)));
  if(lang=='en'){const f=[...new Set(r.flatMap(x=>x[1]))];console.log('Englisch fehlt:',f.length,f.slice(0,20))}await b.close();process.exit(r.some(x=>x[0])?1:0)})();
