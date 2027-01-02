@@ -53,6 +53,7 @@ svg{display:block}.rand svg,.ic svg{width:26px;height:26px;fill:none;stroke:curr
 .auge{transform-box:fill-box;transform-origin:center;animation:blinzel 4.3s infinite}@keyframes blinzel{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 .wackelt{animation:wack .12s 5 alternate}@keyframes wack{from{translate:-7px}to{translate:7px}}
 #zug{transition:transform 2.2s cubic-bezier(.6,0,.9,.6)}#zug.ab,#zug.weg{transform:translateX(1100px)}#zug.weg{transition:none}
+.qualm{opacity:.5;animation:qualm 2.6s infinite ease-out}.q2{animation-delay:-1.3s}@keyframes qualm{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .blink{animation:blink .3s infinite alternate}@keyframes blink{to{opacity:.3}}
 .koffer{animation:band 9s infinite linear alternate}@keyframes band{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 .schwankt #szene,.schwankt #hinten{animation:schwank 4s infinite alternate ease-in-out;transform-origin:50% 100%}@keyframes schwank{from{rotate:calc(var(--sw)*-1)}to{rotate:var(--sw)}}

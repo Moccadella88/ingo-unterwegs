@@ -17,7 +17,10 @@ RAUM2.baer={musik:11,walk:[70,900,352,392],cast:S=>[{id:'cem',x:340,y:348,dir:1}
    ich: Wir sind nur zu dritt.
    ingo: Ja? Wollt ihr auch welche?
    cem: Fünf gleiche?
-   ingo: Cem. Sehe ich aus wie ein Mann, der fünf GLEICHE Döner isst? Jeder hat eine AUFGABE.`)},
+   ingo: Cem. Sehe ich aus wie ein Mann, der fünf GLEICHE Döner isst? Jeder hat eine AUFGABE.
+   jens: Susi, das dauert. Hast du noch eine für mich?
+   ich: Nummer neun. Und stell dich da rüber zum Bären.`);feuer();await D(`cem: Hier raucht nur das Fleisch, Freunde.
+   jens: Ich stehe ja schon beim Bären. Den stört das nicht.`)},
  hs:[
   {id:'spiess',n:'Dönerspieß',r:[238,146,50,90],at:[300,366],dir:-1,d:'look',look:'Er dreht sich. Ingo dreht sich innerlich mit.',take:'Ingo hat auch schon gefragt, was der ganze Spieß kostet.'},
   {id:'kuehl',n:'Kühlschrank',r:[548,138,92,160],at:[590,372],d:'open',look:'Ayran und Limo. Kein Bier. Ich habe zweimal geschaut. Ingo fünfmal.',...alle(async()=>{const f=F();if(f.ayran)return D(`ich: Ein Ayran reicht. Ich will Jens retten, nicht ertränken.`);f.ayran=1;sfx('plopp');give('ayran');redraw();await D(`ich: Ein kalter Ayran. Cem, schreibst du den mit auf?
@@ -53,7 +56,7 @@ RAUM2.baer={musik:11,walk:[70,900,352,392],cast:S=>[{id:'cem',x:340,y:348,dir:1}
  async klettern(){const f=F();await D(`ich: Da oben. Die Krone vom Bären. Die ist aus Alufolie.
     jens: Ich soll einem BÄREN die Krone klauen?
     ich: Für Ingo.
-    jens: Für Ingo.`);await walk('jens',740,344);Spiel.klasse('jens','geht',1);for(let i=1;i<7;i++){put('jens',740+i*6,344-i*22,1);await wait(160)}Spiel.klasse('jens','geht',0);f.krone=1;redraw();sfx('quietsch');await D(`jens: HAB SIE! Entschuldigung, Majestät!`);put('jens',740,346,-1);sfx('stempel');give('folie');await walk('jens',640,352);await D(`jens: Und dabei habe ich gar nichts verschüttet. Es war ja nichts mehr drin.`)},
+    jens: Für Ingo.`);await walk('jens',740,344);Spiel.klasse('jens','geht',1);for(let i=1;i<7;i++){put('jens',740+i*6,344-i*22,1);await wait(160)}Spiel.klasse('jens','geht',0);f.krone=1;redraw();sfx('quietsch');await D(`jens: HAB SIE! Entschuldigung, Majestät! Und Entschuldigung für die Asche!`);put('jens',740,346,-1);sfx('stempel');give('folie');await walk('jens',640,352);await D(`jens: Und dabei habe ich gar nichts verschüttet. Es war ja nichts mehr drin.`)},
  async fertig(){const f=F();if(!has('folie'))return;drop('folie');sfx('treffer');await D(`cem: Eine Krone? Aus Alufolie? Die reicht genau für fünf!
    cem: So. Hunger, Durst, Sport, Liebe, Danach. Guten Appetit!`);f.mampf=1;Spiel.neu('ingo');for(let i=0;i<4;i++){sfx('mampf');Spiel.wackel('ingo');await wait(450)}f.mampf=0;Spiel.neu('ingo');await D(`ingo: Der Hunger war gut. Der Durst war gut. Der Sport war anstrengend. Und die Liebe ... war trocken.
    ich: Das waren vier. In zwei Minuten. Und Nummer fünf?
@@ -77,7 +80,11 @@ RAUM2.limmer={musik:11,walk:[60,900,346,392],cast:S=>{const f=S.f;return [{id:'a
    ingo: NEIN! MIT DIR REDE ICH NICHT MEHR!
    fahrer: Junger Mann, gehen Sie bitte von den Schienen!
    ingo: Letztes Mal hast du mich nach RÜBENFELD gefahren! Um MITTERNACHT! Ich steige NIE WIEDER ein!
-   fahrer: Sie sollen ja gar nicht einsteigen. Sie sollen WEGGEHEN.`)},
+   fahrer: Sie sollen ja gar nicht einsteigen. Sie sollen WEGGEHEN.
+   ich: Das kann dauern. Susi, hast du mal eine?
+   susi: Jens. Du stehst vor DREI Kiosken. Jeder davon verkauft Zigaretten.
+   ich: Dann wäre ich ja Raucher.
+   susi: Nummer elf.`);feuer()},
  hs:[
   {id:'bahn',n:'Stadtbahn',r:[676,92,226,110],at:[800,384],d:'look',look:S=>S.f.frei?'Die Zehn. Sie ist weg, sobald der Fahrer seinen Atem wiedergefunden hat.':'Die Linie 10. Dahinter stehen schon die Neun, die Elf und ein Postauto.',use:'Einsteigen? Ingo würde mir das nie verzeihen. Er hat eine schlimme Geschichte mit Bahnen.'},
   {id:'weg',n:'Zurück zur Ihme',r:[4,180,38,170],at:[80,372],dir:-1,d:'use',exit:1,look:'Da geht es zurück zum Fluss. Mit Bier wäre es ein schöner Weg.',use:()=>RAUM2.limmer.weg()},
@@ -96,6 +103,10 @@ RAUM2.limmer={musik:11,walk:[60,900,346,392],cast:S=>{const f=S.f;return [{id:'a
  async ayse(){const f=F();if(f.b2)return D(`ayse: Alles ausverkauft. Ich habe noch Wasser. Aber ihr seht nicht so aus.`);await D(`ich: Hallo! Ein Bier, bitte!
     ayse: Eins habe ich noch. Drei Euro. Aber nur passend, in Münzen. Mein Wechselgeld ist seit elf Uhr alle.
     ich: Ich habe fünfzig.
+    ayse: Dafür gebe ich dir Zigaretten. Drei Schachteln, und der Rest ist für mich.
+    ich: Nein danke. Ich rauche nicht.
+    ayse: Du hast eine im MUND.
+    ich: Die gehört Susi.
     ayse: Und ich habe Feiertag. Wir haben beide Probleme.`)},
  async manni(){const f=F();if(f.kugel7)return D(`manni: Ich habe die Schneekugel VERKAUFT. Nach zwölf Jahren. Ich rufe gleich meine Mutter an.`);await D(`ich: Können Sie einen Fünfziger wechseln?
     manni: Nur, wenn du etwas kaufst.
@@ -152,7 +163,9 @@ RAUM2.feier={musik:S=>S.f.drin?13:0,walk:S=>S.f.drin?[150,880,354,392]:[120,170,
   {a:'ingo',if:S=>!!S.f.drin,at:S=>S.f.leer8?[490,384]:[480,384],dir:-1,d:'talk',look:S=>S.f.leer8?'Ingo. Er hat alles aufgegessen. Und jetzt schaut er sich um und sucht das Essen.':'Ingo.',talk:()=>RAUM2.feier.ingo(),items:{pfeile8:()=>RAUM2.feier.wurf(),doener8:()=>D(`ich: Wenn ich ihm den gebe, ist er weg. Der Döner. Und dann steht nichts mehr zwischen uns und der wütenden Familie.`)}},
   {a:'jens',if:S=>!!S.f.drin,at:[596,386],dir:-1,d:'talk',look:'Jens schaut auf die leeren Teller. Er hatte so viel Platz geschaffen.',talk:()=>D(F().rest===0?`jens: Checkout! Das war Weltklasse! Und jetzt schnell weg, bevor Ingo auch werfen will.`:`jens: Ich hätte auch gern eine Wurst gehabt. Nur EINE. Ich habe extra Platz gemacht.
      ich: Ich weiß, Jens. Ich war dabei.
-     jens: Dann spielen wir eben Dart. Man braucht ja Hobbys.`)}
+     jens: Dann spielen wir eben Dart. Man braucht ja Hobbys. Hast du noch eine für mich?
+     ich: Nummer dreizehn. Aber nicht hier drinnen.
+     jens: Ich halte sie nur fest. Das beruhigt.`)}
  ],
  async gisela(){const f=F();if(f.drin)return D(`gisela: Ihr seid das schlechteste Grillpersonal, das ich je gesehen habe. Der Dicke hat ALLES gegessen!
     ich: Er nennt das Qualitätskontrolle.`);
@@ -218,10 +231,12 @@ const OBST9=[['Kirschen',4],['Pfirsiche',5],['Ananas',3],['Bananen',2]];
 RAUM2.obst={musik:11,walk:[70,900,350,392],cast:S=>{const f=S.f;return [{id:'petersen',x:690,y:322,dir:-1},{id:'susi',x:f.anstehen?470:210,y:f.anstehen?372:346,dir:1},{id:'ingo',x:f.anstehen?560:400,y:f.anstehen?366:346,dir:1}]},
  async enter(){const f=F();if(f.i1)return;f.i1=1;await card(S_().ch);await D(`ich: Ich glaube, sie folgen uns nicht mehr.
    susi: Die sechs Bier sind auch schon wieder leer. Rennen macht durstig.
+   ich: Und Trinken macht ... Susi?
+   susi: Nummer fünfzehn. Du schnaufst wie eine Dampflok, und dann willst du auch noch Rauch.
    ingo: Ein OBSTLADEN. Na toll. Da gibt es nur Gesundes.
    ich: Ingo. Schau mal ins Schaufenster.
    ingo: ... Hopfen ist auch Obst?
-   ich: Hier gibt es BIER! Im OBSTLADEN! Das ist der schönste Ort der Welt!`)},
+   ich: Hier gibt es BIER! Im OBSTLADEN! Das ist der schönste Ort der Welt!`);feuer()},
  hs:[
   {id:'fenster',n:'Bier im Schaufenster',r:[176,142,130,110],at:[250,372],d:'take',look:'Bier. Zwischen Äpfeln und Birnen. "Hopfen ist auch Obst." Wer das geschrieben hat, verdient einen Preis.',...alle(()=>D(F().bierok?`ich: Die sechs stehen schon an der Kasse.`:`ich: Die Flaschen stehen hinter Glas. Da muss ich Frau Petersen fragen.`))},
   {id:'melonen',n:'Wassermelonen',r:[330,250,104,70],at:[390,374],d:'use',look:'Wassermelonen. Groß, grün, rund. Eine davon ist genau richtig reif. Die Frage ist, welche.',...alle(()=>RAUM2.obst.klopf())},
@@ -276,7 +291,11 @@ RAUM2.obst={musik:11,walk:[70,900,350,392],cast:S=>{const f=S.f;return [{id:'pet
     ingo: Ich trage die Melonen.
     ich: Und wer bezahlt mir das?
     susi: Karma.
-    ich: Nimmt Karma auch Münzen?`);return ch(10)}
+    ich: Nimmt Karma auch Münzen?
+    susi: Karma nimmt Zigaretten. Du hast heute siebzehn Stück bei mir geschnorrt.
+    ich: ... Dann sind wir quitt?
+    susi: Fast. Da vorn willst du bestimmt gleich die nächste.
+    ich: Jetzt, wo du es sagst.`);return ch(10)}
 };
 TIPPS2[9]=(f,h)=>f.bierok?['Genau vierzig Euro bezahlen','Benutze die Kasse. Pfirsiche, Ananas und Bananen kosten zusammen zehn Euro.']:f.pruef?['Die reife Melone finden',f.ton?'Klopf auf die Melonen. Die mittlere klingt wie Ingos Kopf.':'Reif klingt wie ein leerer Hohlraum. Zum Vergleich: Verb "Benutze", dann Ingo.']:['Bier im Obstladen kaufen','Rede mit Frau Petersen.'];
 
@@ -287,9 +306,12 @@ RAUM2.ihme={musik:11,walk:[120,880,350,390],cast:S=>(S.f.leg==1&&!S.f.gansweg)?[
    jens: Dann trink doch.
    ich: Womit denn? Mit den FÜSSEN?
    susi: Dann stell die Melonen ab, trink einen Schluck, und heb sie wieder auf.
-   ich: Das ist ein guter Plan. Den machen wir ab jetzt IMMER.`)}
+   ich: Das ist ein guter Plan. Den machen wir ab jetzt IMMER.
+   jens: Apropos Schluck. Susi? Ich habe die Hände voll. Steckst du mir eine in den Mund?
+   susi: Nummer achtzehn. Soll ich sie auch noch für dich RAUCHEN?`);feuer()}
   else if(n==1)await D(`ich: Ein ganzer Kilometer! Ich habe schon wieder Durst.
-   jens: Wir sind seit acht Minuten unterwegs.
+   jens: Wir sind seit acht Minuten unterwegs. Das ist genau eine Zigarette. Susi?
+   susi: Neunzehn.
    ich: Das sind acht Minuten OHNE. Da ist eine Bank! ... Da ist eine GANS.`);
   else await D(`ich: Fast da! Ich höre Musik! Und ich habe DURST!
    susi: Dann stell die Melonen auf die Bank.
@@ -325,19 +347,19 @@ RAUM2.ihme={musik:11,walk:[120,880,350,390],cast:S=>(S.f.leg==1&&!S.f.gansweg)?[
      ich: Ich muss sie erst irgendwo abstellen.`);f.getrunken=1;f.flasche=1;Spiel.neu('ingo');sfx('schluck');await wait(600);f.flasche=0;await D([`ich: *gluck* Ahhhhh. Das war ein guter Kilometer.`,`ich: *gluck* Ahhhhh. Auf die Gans. Sie hat verhandelt wie eine Große.`,`ich: *gluck gluck* Ahhhhh. Auf das Regal!
      susi: Ich höre dich, Ingo.`][f.leg||0]);Spiel.neu('ingo')},
  async weiter(){const f=F();if(!f.getrunken)return D(f.ab?`ich: Nicht ohne einen Schluck. Dafür haben wir doch angehalten.`:`ich: Keinen Schritt weiter. Ich habe DURST. Aber ich habe keine Hand frei.`);if(!f.traegt)return D(`ich: Die Melonen! Ich lasse doch keine Familie zurück!`);
-  f.getrunken=0;f.ab=0;f.leg=(f.leg||0)+1;if(f.leg>2){f.mit=[];return go('garten',660,384,-1)};await go('ihme',170,368,1)}
+  f.getrunken=0;f.ab=0;f.leg=(f.leg||0)+1;if(f.leg>2){f.mit=[];f.kippe=0;return go('garten',660,384,-1)};await go('ihme',170,368,1)}
 };
 {const h=RAUM2.ihme.hs;h[0]={id:'bank',n:'Bank',if:S=>(S.f.leg||0)<2,r:[430,256,150,74],at:[500,364],d:'use',look:S=>S.f.ab?'Drei Melonen auf einer Bank. Sie schauen auf den Fluss. Idylle.':'Eine Bank. Genau drei Melonen breit.',use:()=>RAUM2.ihme.ablegen(),take:()=>RAUM2.ihme.nehmen(),items:{melonen:()=>RAUM2.ihme.ablegen(),bier10:()=>RAUM2.ihme.trinken()}};
  for(const x of h)if(x.at&&String(x.at).includes('null'))delete x.at}
 SELBST.bier10=()=>S_().scene=='garten'?D(`ich: Gleich. Erst die Geschenke.`):RAUM2.ihme.trinken();
 SELBST.melonen=()=>D(`ich: Ich trage sie doch schon. Noch näher geht nicht.`);
 SELBST.erdb=()=>D(`ich: Nur eine ... nein. Susi zählt mit.`);
-RAUM2.garten={musik:12,walk:[80,900,358,392],cast:S=>[{id:'tobi',x:206,y:326,dir:1},{id:'jonas',x:296,y:326,dir:1},{id:'rene',x:420,y:338,dir:-1},{id:'matze',x:570,y:342,dir:-1},{id:'susi',x:770,y:380,dir:-1},{id:'jens',x:860,y:374,dir:-1}],
- async enter(){const f=F();if(f.i3)return;f.i3=1;f.party=1;for(const i of ['tobi','jonas','rene','matze'])Spiel.neu(i);await D(`ich: WIR SIND DA!
+RAUM2.garten={musik:12,walk:[80,900,358,392],cast:S=>[{id:'tobi',x:206,y:326,dir:1},{id:'jonas',x:296,y:326,dir:1},{id:'rene',x:420,y:338,dir:-1},{id:'ginger',x:570,y:342,dir:-1},{id:'susi',x:770,y:380,dir:-1},{id:'jens',x:860,y:374,dir:-1}],
+ async enter(){const f=F();if(f.i3)return;f.i3=1;f.party=1;for(const i of ['tobi','jonas','rene','ginger'])Spiel.neu(i);await D(`ich: WIR SIND DA!
    rene: ...
    tobi: Ach. Auch schon.
    jonas: Drei Stunden. Ihr seid DREI STUNDEN zu spät.
-   matze: Wir wollten schon die Enten fragen, ob sie euch gesehen haben.
+   ginger: Wir wollten schon die Enten fragen, ob sie euch gesehen haben.
    susi: Das hat alles einen sehr guten Grund.
    rene: Da bin ich gespannt. Und was schleppt ihr da an?
    ich: GESCHENKE!`)},
@@ -347,16 +369,18 @@ RAUM2.garten={musik:12,walk:[80,900,358,392],cast:S=>[{id:'tobi',x:206,y:326,dir
   {a:'tobi',at:[250,374],dir:-1,d:'talk',look:'Tobi sitzt. Er hat eine Liste. Neben unseren Namen stehen drei Fragezeichen.',talk:()=>D(`tobi: Ich habe um drei einen Suchtrupp gegründet. Er bestand aus mir. Ich habe bis zum Gartentor gesucht.
      tobi: Dann bekam ich Hunger. Hätte ich nur etwas Großes, Saftiges, Rundes.`),items:{melonen:()=>RAUM2.garten.gabe('melonen',`tobi: MELONEN! Drei Stück! Und sie sind noch GANZ? Ingo, geht es dir gut?
      ich: Ich habe sie den ganzen Weg GETRAGEN, Tobi. Wir standen uns sehr nah.`),erdb:()=>D(`tobi: Ich bin gegen Erdbeeren allergisch. Ich bekomme davon Ausschlag und schlechte Laune.`),bier10:()=>D(`tobi: Ich fahre noch. Frag Rene. Bei dem ist seit einer Stunde Ebbe.`)}},
-  {a:'jonas',at:[340,376],dir:-1,d:'talk',look:'Jonas sitzt auf der Bank und lächelt. Er hat gewettet, wann wir kommen. Er hat gewonnen.',talk:()=>D(`jonas: Quizfrage. Was wäre jetzt das perfekte Mitbringsel? A, klein. B, rot. C, süß. D, alles zusammen.`),items:{erdb:()=>RAUM2.garten.gabe('erdb',`jonas: ERDBEEREN! Antwort D! Klein, rot und süß!
+  {a:'jonas',at:[340,376],dir:-1,d:'talk',look:'Jonas sitzt auf der Bank und lächelt. Er hat gewettet, wann wir kommen. Er hat gewonnen.',talk:()=>D(`jonas: Ich habe die Wette gewonnen und trotzdem keinen Nachtisch. Dabei hätte ich so gern etwas Kleines, Rotes, Süßes.`),items:{erdb:()=>RAUM2.garten.gabe('erdb',`jonas: ERDBEEREN! Klein, rot und süß! Du hast mir ZUGEHÖRT!
      jonas: Die Schale ist allerdings nur halb voll.
      susi: Transportverlust.`),melonen:()=>D(`jonas: Viel zu groß. Ich habe doch gesagt: klein, rot, süß.`),bier10:()=>D(`jonas: Ich habe noch meinen Eistee. Und der hat mich.`)}},
   {a:'rene',at:[470,376],dir:-1,d:'talk',look:'Rene in seinem Reich. Hinter ihm der Grill. Neben ihm eine leere Flasche. Er schaut sie traurig an.',talk:()=>D(`rene: Der Garten ist schön, die Musik ist schön, der Abend ist schön. Aber der Wagen ist LEER. Seit einer Stunde trinken wir Regenwasser. Mental.`),items:{bier10:()=>RAUM2.garten.gabe('bier10',`rene: BIER! Aus einem ... OBSTLADEN?
      jens: Hopfen ist auch Obst.
      rene: Das lasse ich mir auf die Hütte malen.`),melonen:()=>D(`rene: Schön. Aber das kann man nicht öffnen und "Zisch" machen.`),erdb:()=>D(`rene: Ich habe selbst Erdbeeren. Was ich NICHT habe, ist etwas zu trinken.`)}},
-  {a:'matze',at:[620,382],dir:-1,d:'talk',look:'Matze. Er bewacht das Gartentor. Er hält es für ein Tor.',talk:()=>D(`matze: Ihr habt hier drei Mann zum Beschenken. Ich brauche nichts. Ich bin glücklich, wenn keiner reinkommt.`)},
-  {a:'susi',at:[700,386],dir:1,d:'talk',look:'Susi. Mein Regal. Mein Freund.',talk:()=>D(`susi: Gib jedem, was ihm fehlt. Dann sind sie nicht mehr sauer.`)},
+  {a:'ginger',at:[620,382],dir:-1,d:'talk',look:'Ginger. Er bewacht das Gartentor. Er hält es für ein Tor. Die grüne Kappe sitzt wie am ersten Meter.',talk:()=>D(`ginger: Ihr habt hier drei Mann zum Beschenken. Ich brauche nichts. Ich bin glücklich, wenn keiner reinkommt.`)},
+  {a:'susi',at:[700,386],dir:1,d:'talk',look:'Susi. Mein Regal. Mein Freund.',talk:()=>D(`susi: Gib jedem, was ihm fehlt. Dann sind sie nicht mehr sauer.
+     susi: Jens fehlt übrigens auch wieder etwas. Aber das mache ich.`)},
   {a:'jens',at:[790,388],dir:1,d:'talk',look:'Jens. Er hat das Obst abgestellt und die Mütze aufbehalten.',talk:()=>D(`jens: Drei Männer in Weiß kommen von weit her und bringen Geschenke. Erinnert dich das an etwas?
-     ich: An den Pizzadienst?`)}
+     ich: An den Pizzadienst?
+     jens: Hast du Susi gesehen? Meine Nummer neunzehn ist aus.`)}
  ],
  async gabe(i,t){const f=F();drop(i);if(i=='melonen'){f.traegt=0;Spiel.neu('ingo')}f.gaben=(f.gaben||0)+1;sfx('treffer');redraw();await D(t);if(f.gaben<3)return;
   await D(`rene: Na gut. Die Geschenke sind angenommen. Aber jetzt will ich es wissen. WARUM drei Stunden?
@@ -374,8 +398,10 @@ RAUM2.garten={musik:12,walk:[80,900,358,392],cast:S=>[{id:'tobi',x:206,y:326,dir
   for(;;){const a=await choose([['"Die drei weisen Reisenden!"',0],['"Die drei weißen Weisen!"',1],['"Die drei reisenden Waisen!"',2]]);if(a==1)break;await D(a==0?`jens: Fast. Da fehlt das Weiß.`:`susi: Nein, Ingo. Das sind Kinder ohne Eltern. Im Zug.`)}
   sfx('gong');await D(`ich: DIE DREI WEISSEN WEISEN!
     alle: PROOOOOST!
-    matze: Darauf trinke ich. Und ich lasse kurz das Tor allein.
-    rene: Und jetzt setzt euch. Ich werfe den Grill an.`);await card(0,'Zwei Stunden und ein leerer Grill später');
+    ginger: Darauf trinke ich. Und ich lasse kurz das Tor allein.
+    jens: Susi, zur Feier des Tages ...
+    susi: Nummer zwanzig. Die Schachtel ist LEER, Jens. Die ganze Schachtel, auf der "JENS" steht.
+    jens: Gut, dass du noch deine eigene hast.`);feuer();await D(`rene: Und jetzt setzt euch. Ich werfe den Grill an.`);await card(0,'Zwei Stunden und ein leerer Grill später');
   await D(`ich: Männer. Mir ist WARM.
     tobi: Es sind immer noch sechsundzwanzig Grad.
     ich: Da hinten ist doch der Kanal. Mit der SCHLEUSE.
@@ -383,7 +409,8 @@ RAUM2.garten={musik:12,walk:[80,900,358,392],cast:S=>[{id:'tobi',x:206,y:326,dir
     ich: Wir ziehen uns jetzt alle AUS und springen REIN!
     tobi: Ganz aus?
     ich: GANZ aus! Nur so merkt man, dass man lebt!
-    jens: Die Mütze bleibt an.
+    jens: Die Mütze bleibt an. Und die Zigarette auch.
+    susi: Das ist MEINE. Das ist Nummer einundzwanzig.
     ich: Und ich habe wieder Hunger. Meint ihr, da gibt es Fische?
     rene: Hast du denn eine Angel?
     ich: Nein. Aber ich habe meine SPEZIELLE RUTE.
@@ -395,7 +422,7 @@ RAUM2.schleuse={musik:12,walk:[-160,-160,372,372],cast:()=>[{id:'reiher',x:836,y
    ich: ARSCHBOOOOOMBE!`);sfx('platsch');await wait(350);sfx('platsch');f.fliegt=0;f.nass=1;redraw();await wait(500);sfx('platsch');await D(`reiher: ...
    reiher: Ich wohne hier seit elf Jahren. So etwas habe ich noch nie gesehen.
    tobi: Ist das KALT!
-   matze: Hier kommt keiner rein! Ich halte die Schleuse!
+   ginger: Hier kommt keiner rein! Ich halte die Schleuse!
    ich: Pssst. Alle still. Da hat etwas GEZUPFT.
    susi: Ein Fisch?
    ich: Ich glaube ...
