@@ -7,8 +7,8 @@ Object.assign(RAEUME,{
 sansibar:{musik:6,schwips:1,walk:[60,910,348,390],
  cast:S=>{const f=S.f,n=nr(S),l=[gast('rocko',262,316)];
   if(!f.leer)l.push(gast('dj',548,300));
-  if(n==6&&!f.leer)l.push(gast('sabine',400,372),gast('mandy',480,360),gast('nicole',648,374,-1));
-  if(n==9)l.push(gast('sabine',400,372),gast('mandy',480,360),gast('nicole',620,374,-1));
+  if(n==6&&!f.leer)l.push(gast('sabine',380,372),gast('mandy',508,360),gast('nicole',648,374,-1));
+  if(n==9)l.push(gast('sabine',380,372),gast('mandy',508,360),gast('nicole',620,374,-1));
   if(!f.duo&&S.ctrl=='ingo')l.push(gast('susi',330,362));
   if(!f.duo&&S.ctrl=='susi')l.push(n==9&&f.wach!=1?gast('ingo',736,338,-1):gast('ingo',560,380));return l},
  async enter(){const f=F(),n=nr();
@@ -47,7 +47,7 @@ sansibar:{musik:6,schwips:1,walk:[60,910,348,390],
      ich: Ich will hier AUFHÖREN.
      rocko: Zwei Euro Pfand. Und mein Respekt.`)},marke:()=>D(`rocko: Die gehört nach unten zu Moni. Ich verkaufe nur Bier. Und Weisheit.`)}},
   {a:'dj',at:[560,362],dir:-1,d:'talk',look:'DJ Donner. Er hört auf dem linken Ohr nichts mehr und auf dem rechten nur Bass.',talk:()=>R_('sansibar').dj(),items:{kassette:()=>R_('sansibar').kassette()}},
-  ...['sabine','mandy','nicole'].map(id=>({a:id,at:{sabine:[330,376],mandy:[555,376],nicole:[720,380]}[id],n:S=>nr(S)==9||S.f['k'+id]?FIGUREN[id].name:{sabine:'Frau mit braunen Haaren',mandy:'Frau mit Locken',nicole:'Frau mit Brille'}[id],d:'talk',look:S=>S.ctrl=='ingo'?'Die kenne ich! Von irgendwoher! Vom Computer!':'Sie tanzt. Sie hat keine Ahnung, was gleich auf sie zukommt.',talk:()=>R_('sansibar').frau(id)})),
+  ...['sabine','mandy','nicole'].map(id=>({a:id,at:{sabine:[310,376],mandy:[583,376],nicole:[720,380]}[id],n:S=>nr(S)==9||S.f['k'+id]?FIGUREN[id].name:{sabine:'Frau mit braunen Haaren',mandy:'Frau mit Locken',nicole:'Frau mit Brille'}[id],d:'talk',look:S=>S.ctrl=='ingo'?'Die kenne ich! Von irgendwoher! Vom Computer!':'Sie tanzt. Sie hat keine Ahnung, was gleich auf sie zukommt.',talk:()=>R_('sansibar').frau(id)})),
   {a:'susi',d:'talk',look:'Susi. Er trinkt und schaut sich das an wie einen Tierfilm.',talk:()=>D(`susi: Mach nur. Ich bin hier hinten und lerne.`)},
   {a:'ingo',at:S=>nr(S)==9&&!S.f.duo&&S.f.wach!=1?[660,366]:null,d:'talk',look:S=>nr(S)==9?(S.f.wach==1?'Er tanzt. Er hat zwei Stunden geschlafen und tanzt. Ich hasse ihn ein bisschen.':'Er schläft. Mit offenem Mund. Ein Nachtfalter überlegt noch.'):'Ingo. Er wippt schon. Der Boden wippt mit.',talk:()=>R_('sansibar').ingo(),use:()=>R_('sansibar').ingo(),take:()=>R_('sansibar').ingo(),items:{biere6:()=>R_('sansibar').anstossen(),knitter:()=>D(`ingo: Den habe ich dir doch gerade gegeben. Willst du ihn noch glatter? Dann müsste ich mich draufSETZEN.`),jacken:()=>R_('sansibar').ingo(),susihandy:()=>D(`ich: Eine Nachricht weckt ihn nicht noch mal. Sein Akku ist leer. Und meiner auch bald.`)}}
  ],
@@ -221,7 +221,7 @@ garderobe:{musik:3,walk:[60,900,344,388],cast:()=>[gast('moni',500,318)],
 },
 /* ================= 7. + 8. TITTY TWISTER ================= */
 twister:{musik:8,schwips:1,walk:[60,900,346,390],
- cast:S=>{const f=S.f,n=nr(S),l=[gast('sascha',470,316)];if(n==7){l.push(gast('manfred',380,360),gast('heinz',632,352,-1));if(S.ctrl=='ingo'&&!f.p)l.push(gast('susi',280,364));if(S.ctrl=='susi')l.push(gast('ingo',500,360))}
+ cast:S=>{const f=S.f,n=nr(S),l=[gast('sascha',n==8?390:470,316)];if(n==7){l.push(gast('manfred',380,360),gast('heinz',632,352,-1));if(S.ctrl=='ingo'&&!f.p)l.push(gast('susi',280,364));if(S.ctrl=='susi')l.push(gast('ingo',500,360))}
   else{l.push(gast('manfred',240,362),gast('heinz',632,352,-1));if(!f.duo)l.push(f.hockt?gast('ingo',736,342,-1):gast('ingo',500,360))}return l},
  async enter(){const f=F(),n=nr();if(f.i1)return;f.i1=1;await card(n);if(n==7)await D(`susi: Es ist sehr ... rosa hier.
     ingo: Und wo ist jetzt das Twister? Ich sehe keine bunten Punkte.
@@ -243,7 +243,7 @@ twister:{musik:8,schwips:1,walk:[60,900,346,390],
   {id:'klingel',n:'Thekenklingel',r:[556,198,38,26],at:[560,362],d:'use',look:'Eine Klingel. Daneben steht: "Bitte nur bei echter Sehnsucht."',use:()=>R_('twister').klingel()},
   {id:'glas',n:'Riesenglas',if:S=>nr(S)==7,r:[592,172,34,48],at:[560,364],dir:1,d:'look',look:'Ein Bierglas. 0,5 Liter. Aber das ist kein Bier. Bier raucht nicht.',use:()=>R_('twister').heinz(),take:()=>D(`heinz: Finger weg. Das ist MEINS. Bestell dir selbst eins.`)},
   {id:'sessel',n:S=>S.f.weich?'Sessel mit Samtkissen':S.f.sesselfrei?'Freier Sessel':nr(S)==8?'Sessel voller Handtücher':'Sessel',if:S=>!S.f.hockt,r:[690,238,98,96],at:[655,366],dir:1,d:'look',look:S=>S.f.sesselfrei?'Eine ruhige Ecke. Weiche Lehne wäre noch gut. Er soll ja nicht aufwachen. Also noch nicht.':'Ein Sessel in der Ecke. Darauf liegen SEHR viele Handtücher.',...alle(()=>R_('twister').sessel()),items:{kissen8:async()=>{const f=F();if(!f.sesselfrei)return D(`ich: Erst müssen die Handtücher weg. Sonst wird das ein Turm.`);drop('kissen8');f.weich=1;sfx('plopp');await D(`ich: Herzkissen an die Lehne. So. Kopfseite gesichert.`)}}},
-  {a:'sascha',at:[470,362],d:'talk',look:'Barmann Sascha. Goldene Fliege, schnelle Hände, langer Blick.',talk:()=>R_('twister').sascha(),items:{ingohandy:()=>D(`sascha: Leer? Das kenne ich. Ich habe ein Ladekabel.`)}},
+  {a:'sascha',at:S=>nr(S)==8?[325,364]:[470,362],d:'talk',look:'Barmann Sascha. Goldene Fliege, schnelle Hände, langer Blick.',talk:()=>R_('twister').sascha(),items:{ingohandy:()=>D(`sascha: Leer? Das kenne ich. Ich habe ein Ladekabel.`)}},
   {a:'manfred',at:S=>nr(S)==7?[440,366]:[310,368],dir:-1,d:'talk',look:'Manfred. Er riecht nach Sandelholz und hat seit zehn Minuten nicht geblinzelt.',talk:()=>R_('twister').manfred()},
   {a:'heinz',at:[560,366],dir:1,d:'talk',look:'Der lange Heinz. Er sitzt nicht, er lehnt. Vermutlich seit gestern.',talk:()=>R_('twister').heinz()},
   {a:'susi',at:[350,368],dir:-1,d:'talk',look:'Susi. Er hält sein Bier und schaut sich um. Er schaut sich SEHR um.',talk:()=>D(`susi: Ingo, fällt dir hier irgendwas auf?
