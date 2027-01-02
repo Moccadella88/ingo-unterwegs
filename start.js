@@ -8,6 +8,6 @@ document.querySelector('#titelbild').innerHTML=`<svg viewBox="0 0 960 600" prese
  +`<g transform="translate(150 0)">`+P('M-4 540V270h9v270z','#1b1028')+`<circle cx="0" cy="256" r="27" fill="#ffd84a" ${O}/><circle cx="0" cy="256" r="20" fill="#2f9c55"/>`+T(0,266,27,'H','#ffd84a')+schild(-64,296,128,'Steintor','#fff3dc','#1d1420',21)+'</g>'
  +`<g transform="translate(566 548) scale(1.24)">${dummy({...FIGUREN.susi,id:'susi'})}</g><g transform="translate(396 550) scale(1.187)">${dummy({...FIGUREN.ingo,id:'ingo'})}</g>`+P('M0 600V540l40-8 10 20h70l14 48zM960 600V500q-60 0-80 44l-60 12-10 44z',N)+'</svg>';
 /* Welche Fassung läuft hier? Auf GitHub Pages die Spielversion, sonst die Demo. */
-const NUMMER='1.2',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
+const NUMMER='2.1',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
 ver.innerHTML='<span></span> '+NUMMER;document.querySelector('#farbtipp').hidden=!/SamsungBrowser/.test(navigator.userAgent);ver.firstChild.dataset.de=live?'Spielversion':'Demoversion';
 Spiel.init();
