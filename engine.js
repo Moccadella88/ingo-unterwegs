@@ -109,11 +109,14 @@ const nm=h=>tr(val(h.n,S)||FIGUREN[h.a]?.name);
 const dn=i=>tr(DINGE[i].n);
 const SATZ={de:{geh:z=>`Gehe: ${z}`,look:z=>`Schau ${z} an`,talk:z=>`Rede mit ${z}`,take:z=>`Nimm ${z}`,use:z=>`Benutze ${z}`,open:z=>`Öffne ${z}`,give:()=>'Gib ...',mit:(a,b)=>`Benutze ${a} mit ${b}`,an:(a,b)=>`Gib ${a} an ${b}`,ziel:z=>`Ziel: ${z}`,hoert:z=>`${z} hört mir zu. Das ist mehr, als ich gewohnt bin.`},
  en:{geh:z=>`Go: ${z}`,look:z=>`Look at ${z}`,talk:z=>`Talk to ${z}`,take:z=>`Pick up ${z}`,use:z=>`Use ${z}`,open:z=>`Open ${z}`,give:()=>'Give ...',mit:(a,b)=>`Use ${a} with ${b}`,an:(a,b)=>`Give ${a} to ${b}`,ziel:z=>`Goal: ${z}`,hoert:z=>`${z}: listening to me. That's more than I'm used to.`}};
-const spots=()=>raum().hs.filter(h=>(!h.if||h.if(S))&&rect(h));
+/* Die eigene Spielfigur ist nie ein Ziel, sonst fängt sie Tipps auf alles ab, was hinter ihr steht */
+const spots=()=>raum().hs.filter(h=>h.a!==S.ctrl&&(!h.if||h.if(S))&&rect(h));
 const schilder=[];
 function treffer(x,y){if(zeigen&&S&&!titel)for(const q of schilder.slice().reverse())if(Math.abs(x-q.x)<q.w&&Math.abs(y-q.y)<q.g&&spots().includes(q.h))return q.h;
- let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=gefolge().includes(h.a)&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0);if(s<bs){bs=s;best=h}}
- if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;if(d&&!(item&&best?.items?.[item])&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
+ let best=null,bs=1e9;for(const h of spots()){const[a,b,w,g]=rect(h),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-g),d=Math.hypot(dx,dy);if(d>12/Math.min(1,scale))continue;const s=gefolge().includes(h.a)&&verb!=='talk'&&verb!=='look'&&!(item&&h.items?.[item])?1e8+d:d*1e4+w*g*(h.a?.4:1)+(h.a?(350-acts[h.a].y)*30:0)-(item&&h.a&&!d&&h.items?.[item]?9e3:0);if(s<bs){bs=s;best=h}}
+ if(item||verb==='look'){const a=me(),d=Math.abs(x-a.x)<34&&y>a.y-205&&y<a.y+4;/* Gegenstand, der an einem selbst etwas bewirkt: wer hinter der Spielfigur steht, bekommt ihn nur ab Schulterhöhe */
+  if(d&&y>a.y-115&&item&&SELBST[item]&&best?.a&&acts[best.a].y<a.y)return{ich:1,n:'sich selbst'};
+  if(d&&!(item&&best?.items?.[item])&&(!best||bs>14000*.45))return{ich:1,n:'sich selbst'}}
  return best}
 function tun(h){const v=verb,it=item;verb=null;item=null;
  if(h.ich){ui();return script(()=>it?antwort(SELBST[it]||floskel('item')):antwort(FIGUREN[S.ctrl].selbst))}
